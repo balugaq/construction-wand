@@ -123,6 +123,9 @@ gradle-app.setting
 # Avoid ignoring Gradle wrapper jar file (.jar files are usually ignored)
 !gradle-wrapper.jar
 
+# 本地依赖的 DisplayModelLib 补丁构建（官方 maven 已下线，见 build.gradle.kts 注释）
+!lib/*.jar
+
 # Avoid ignore Gradle wrapper properties
 !gradle-wrapper.properties
 

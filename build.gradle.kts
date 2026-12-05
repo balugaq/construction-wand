@@ -36,8 +36,14 @@ dependencies {
     compileOnly(libs.paper.api)
     compileOnly(libs.rebar)
     compileOnly(libs.pylon)
-    implementation(libs.display.model.lib)
-    shadow(libs.display.model.lib)
+    // DisplayModelLib 官方 maven（repo.metamechanists.org）已下线，JitPack 上可构建的 fork 又缺 scale 方法，
+    // 故用从 metamechanists/DisplayModelLib-dev 源码本地构建并打补丁的 jar，随仓库走 lib/
+    compileOnly(fileTree(mapOf("dir" to "lib", "include" to listOf("*.jar"))))
+    implementation(fileTree(mapOf("dir" to "lib", "include" to listOf("*.jar"))))
+    shadow(fileTree(mapOf("dir" to "lib", "include" to listOf("*.jar"))))
+    // 原先随 DisplayModelLib 传递引入，现在 lib 本地化后需显式声明并 shade
+    implementation(libs.sefilib)
+    shadow(libs.sefilib)
     compileOnly(libs.lombok)
     annotationProcessor(libs.lombok)
     testCompileOnly(libs.lombok)
@@ -91,7 +97,7 @@ tasks.runServer {
         github("pylonmc", "rebar", rebarVersion, "rebar-$rebarVersion.jar")
     }
     maxHeapSize = "4G"
-    minecraftVersion("1.21.11")
+    minecraftVersion("26.3")
 }
 
 tasks.build {
