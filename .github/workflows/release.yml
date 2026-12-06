@@ -3,7 +3,7 @@ name: Auto Release on Version Change
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'gradle.properties'
       - 'build.gradle'

@@ -11,7 +11,7 @@ env:
 # 兼容测试 job 通过 needs 依赖构建 job，复用本次 run 的 jar 产物
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "main" ]
     paths:
       - 'src/main/**'
       - 'gradle/libs.versions.toml'
@@ -19,7 +19,7 @@ on:
       - 'settings.gradle.kts'
       - 'scripts/**'
   pull_request:
-    branches: [ "master" ]
+    branches: [ "main" ]
     paths:
       - 'src/main/**'
       - 'gradle/libs.versions.toml'
